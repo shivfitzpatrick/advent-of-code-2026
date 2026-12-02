@@ -60,7 +60,7 @@ fn q1(path: String) -> (i32, i32) {
 }
 
 #[cfg(test)]
-mod tests {
+mod q1_tests {
     use super::*;
 
     #[test]
@@ -68,6 +68,24 @@ mod tests {
 	let (q1_test1, q1_test2) = q1("assets/q1_test_ids.txt".to_string());
 	assert_eq!(q1_test1, 186276);
 	assert_eq!(q1_test2, 193050);
+    }
+
+    fn test_q2() {
+	let (q1_test1, q1_test2) = q1("assets/q1_test_ids.txt".to_string());
+	assert_eq!(q1_test1, 186276);
+	assert_eq!(q1_test2, 193050);
+    }
+}
+
+fn q2() {
+}
+
+#[cfg(test)]
+mod q2_tests {
+    use super::*;
+
+    #[test]
+    fn test_q2() {
     }
 }
 
