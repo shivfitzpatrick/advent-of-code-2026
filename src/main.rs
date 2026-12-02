@@ -1,5 +1,5 @@
 use std::collections::HashMap;
-use std::fs::File;
+use std::fs::{File, read_to_string};
 use std::io::{BufRead, BufReader, Error, Lines};
 
 fn read_lines(path: String) -> Result<Lines<BufReader<File>>, Error> {
@@ -46,13 +46,11 @@ fn q1(path: String) -> (i32, i32) {
     let mut product = 1;
 
     for (key, _value) in &pairs[pairs.len() - 3..pairs.len()] {
-	println!("key: {}", key);
 	product = product * key;
     }
 
     let mut small_product = 1;
     for (key, _value) in &pairs[0..3] {
-	println!("key: {}", key);
 	small_product = small_product * key;
     }
 
@@ -90,7 +88,12 @@ fn q2(input: String) -> i32 {
     let mut current = 0;
 
     for letter in input.chars() {
-	let next = map.get(&letter).unwrap();
+	let next = match map.get(&letter) {
+	    Some(value) => value,
+	    None => {
+		continue
+	    },
+	};
 
 	if *next == current {
 	    sum += len;
@@ -129,4 +132,8 @@ mod q2_tests {
 fn main() {
     let (q1_1, q1_2) = q1("assets/q1_ids.txt".to_string());
     println!("q1 result: {}, {}", q1_1, q1_2);
+
+    println!("{}", read_to_string("assets/q2_input.txt").unwrap());
+    let result = q2(read_to_string("assets/q2_input.txt").unwrap());
+    println!("q2 result: {}", result);
 }
