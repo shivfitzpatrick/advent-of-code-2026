@@ -69,15 +69,41 @@ mod q1_tests {
 	assert_eq!(q1_test1, 186276);
 	assert_eq!(q1_test2, 193050);
     }
-
-    fn test_q2() {
-	let (q1_test1, q1_test2) = q1("assets/q1_test_ids.txt".to_string());
-	assert_eq!(q1_test1, 186276);
-	assert_eq!(q1_test2, 193050);
-    }
 }
 
-fn q2() {
+fn get_roygbv_map() -> (HashMap<char, i32>, i32) {
+    let sequence = "roygbv";
+    let mut sequence_map = HashMap::new();
+    let mut i = 0;
+    for letter in sequence.chars() {
+	sequence_map.insert(letter, i);
+	i += 1;
+    }
+
+    (sequence_map, sequence.len() as i32)
+}
+
+fn q2(input: String) -> i32 {
+    let (map, len) = get_roygbv_map();
+
+    let mut sum: i32 = 0;
+    let mut current = 0;
+
+    for letter in input.chars() {
+	let next = map.get(&letter).unwrap();
+
+	if *next == current {
+	    sum += len;
+	} else if *next < current {
+	    sum += (len - current) + *next;
+	} else {
+	    sum += *next - current;
+	}
+
+	current = *next;
+    }
+
+    sum
 }
 
 #[cfg(test)]
@@ -86,6 +112,17 @@ mod q2_tests {
 
     #[test]
     fn test_q2() {
+	let value = q2("obbvb".to_string());
+	assert_eq!(value, 16);
+
+	let value = q2("roygbv".to_string());
+	assert_eq!(value, 11);
+
+	let value = q2("vbgyor".to_string());
+	assert_eq!(value, 30);
+
+	let value = q2("vvvvvv".to_string());
+	assert_eq!(value, 35);
     }
 }
 
