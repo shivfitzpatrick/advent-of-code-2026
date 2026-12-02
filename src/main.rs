@@ -59,9 +59,19 @@ fn q1(path: String) -> (i32, i32) {
     (product, small_product)
 }
 
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_q1() {
+	let (q1_test1, q1_test2) = q1("assets/q1_test_ids.txt".to_string());
+	assert_eq!(q1_test1, 186276);
+	assert_eq!(q1_test2, 193050);
+    }
+}
+
 fn main() {
-    let (q1_test1, q1_test2) = q1("assets/q1_test_ids.txt".to_string());
-    println!("q1 test result: {}, {}", q1_test1, q1_test2);
     let (q1_1, q1_2) = q1("assets/q1_ids.txt".to_string());
     println!("q1 result: {}, {}", q1_1, q1_2);
 }
