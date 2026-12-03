@@ -109,6 +109,59 @@ fn q2(input: String) -> i32 {
     sum
 }
 
+fn q2_part2(input: String) -> i32 {
+    let (map, len) = get_roygbv_map();
+
+    let letters = input.chars();
+    let mut current = 0;
+
+    let mut waypoint_map: HashMap<i32, i32> = HashMap::new();
+    for letter in letters {
+	let next = match map.get(&letter) {
+	    Some(value) => value,
+	    None => {
+		continue
+	    },
+	};
+
+	waypoint_map.insert(*next, match waypoint_map.get(next) {
+	    Some(value) => value + 1,
+	    None => {
+		1
+	    },
+	});
+    }
+
+    let mut sum = 0;
+
+    while waypoint_map.values().sum::<i32>() > 0 {
+     	for i in 0..len {
+     	    let mut next = current - i;
+     	    if next < 0 {
+     		next += len;
+     	    }
+
+	    match waypoint_map.get(&next) {
+		Some(count) => {
+		    current = next;
+		    sum += len - i;
+		    if *count == 1 {
+			waypoint_map.remove(&next);
+		    } else {
+			waypoint_map.insert(next, *count - 1);
+		    }
+
+		    break
+		},
+		None => continue,
+	    }
+
+     	}
+    }
+
+    sum
+}
+
 #[cfg(test)]
 mod q2_tests {
     use super::*;
@@ -127,13 +180,39 @@ mod q2_tests {
 	let value = q2("vvvvvv".to_string());
 	assert_eq!(value, 35);
     }
+
+    #[test]
+    fn test_q2_part2_ex1() {
+	let value = q2_part2("rybryb".to_string());
+	assert_eq!(value, 32);
+    }
+
+    #[test]
+    fn test_q2_part2_ex2() {
+	let value = q2_part2("vrvbvg".to_string());
+	assert_eq!(value, 33);
+    }
+
+    #[test]
+    fn test_q2_part2_ex3() {
+	let value = q2_part2("groovyyoyo".to_string());
+	assert_eq!(value, 55);
+    }
+
+    #[test]
+    fn test_q2_part2_ex4() {
+	let value = q2_part2("roygbvroygbvroygbv".to_string());
+	assert_eq!(value, 103);
+    }
 }
 
 fn main() {
     let (q1_1, q1_2) = q1("assets/q1_ids.txt".to_string());
     println!("q1 result: {}, {}", q1_1, q1_2);
 
-    println!("{}", read_to_string("assets/q2_input.txt").unwrap());
     let result = q2(read_to_string("assets/q2_input.txt").unwrap());
     println!("q2 result: {}", result);
+
+    let result = q2_part2(read_to_string("assets/q2_input.txt").unwrap());
+    println!("q2 part2 result: {}", result);
 }
